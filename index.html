@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python & Linear Regression Learning Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fc;
+            color: #333;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            color: white;
+            padding: 3rem 0;
+            border-radius: 0 0 1rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .unit-card {
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .unit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .unit-header {
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .unit-i-header {
+            background-color: var(--info-color);
+        }
+        
+        .unit-ii-header {
+            background-color: var(--success-color);
+        }
+        
+        .section-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e3e6f0;
+        }
+        
+        .question-card {
+            margin-bottom: 1rem;
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            overflow: hidden;
+        }
+        
+        .question-header {
+            background-color: #f8f9fc;
+            padding: 0.75rem 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .question-content {
+            padding: 1.25rem;
+            background-color: white;
+            display: none;
+        }
+        
+        .question-content.show {
+            display: block;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar .nav-link {
+            color: var(--dark-color);
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.25rem;
+            border-radius: 0.35rem;
+        }
+        
+        .sidebar .nav-link:hover {
+            background-color: #f8f9fc;
+            color: var(--primary-color);
+        }
+        
+        .sidebar .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .progress-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: white;
+            padding: 0.5rem 0;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding-left: 2.5rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 0.75rem;
+            top: 0.75rem;
+            color: #858796;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-book-half me-2"></i>Learning Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#unit-i">UNIT-I</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#unit-ii">UNIT-II</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Python & Linear Regression Learning Hub</h1>
+            <p class="lead">Master the fundamentals of Python programming and Linear Regression with our comprehensive study guide</p>
+            <div class="mt-4">
+                <a href="#unit-i" class="btn btn-light btn-lg me-2">Start Learning</a>
+                <a href="#about" class="btn btn-outline-light btn-lg">About This Guide</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar" role="progressbar" style="width: 0%;" id="progressBar"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span id="progressText">0% Complete</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="sidebar">
+                    <h5 class="mb-3">Quick Navigation</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#unit-i">UNIT-I: Python</a>
+                        <a class="nav-link ms-2" href="#basic-python">Basic Concepts</a>
+                        <a class="nav-link ms-2" href="#intermediate-python">Intermediate Concepts</a>
+                        <a class="nav-link ms-2" href="#python-data-science">Python for Data Science</a>
+                        <a class="nav-link ms-2" href="#python-ides">Python IDEs</a>
+                        <a class="nav-link ms-2" href="#advanced-python">Advanced Concepts</a>
+                        
+                        <a class="nav-link mt-3" href="#unit-ii">UNIT-II: Linear Regression</a>
+                        <a class="nav-link ms-2" href="#basic-linear">Basic Concepts</a>
+                        <a class="nav-link ms-2" href="#math-foundations">Mathematical Foundations</a>
+                        <a class="nav-link ms-2" href="#model-evaluation">Model Evaluation</a>
+                        <a class="nav-link ms-2" href="#regularization">Regularization</a>
+                        <a class="nav-link ms-2" href="#advanced-linear">Advanced Topics</a>
+                        <a class="nav-link ms-2" href="#implementation">Implementation in Python</a>
+                        <a class="nav-link ms-2" href="#practical">Practical Considerations</a>
+                        
+                        <a class="nav-link mt-3" href="#theory">Important Theory</a>
+                        <a class="nav-link ms-2" href="#linear-theory">Linear Regression Theory</a>
+                        <a class="nav-link ms-2" href="#python-theory">Python Theory</a>
+                    </nav>
+                    
+                    <div class="mt-4">
+                        <h6 class="mb-2">Search Content</h6>
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+                            <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Search questions...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="col-lg-9">
+                <!-- UNIT-I: Introduction to Python -->
+                <div class="unit-card" id="unit-i">
+                    <div class="unit-header unit-i-header">
+                        <h2 class="mb-0">UNIT-I: Introduction to Python (8 hours)</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Master the fundamentals of Python programming and its applications in data science.</p>
+                        
+                        <!-- Basic Python Concepts -->
+                        <h3 class="section-title" id="basic-python">Basic Python Concepts</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q1">
+                                <span>1. What is Python and why is it popular for data science?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q1">
+                                <p>Python is a high-level, interpreted programming language known for its simplicity and readability. It's popular in data science because of its extensive libraries (NumPy, Pandas, Scikit-learn), easy syntax, and strong community support.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q2">
+                                <span>2. Explain Python's key features.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q2">
+                                <ul>
+                                    <li>Interpreted language (no compilation needed)</li>
+                                    <li>Dynamic typing</li>
+                                    <li>Object-oriented</li>
+                                    <li>Extensive standard library</li>
+                                    <li>Cross-platform compatibility</li>
+                                    <li>Readable syntax with significant whitespace</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q3">
+                                <span>3. What are Python's main data types?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q3">
+                                <ul>
+                                    <li>Numeric: int, float, complex</li>
+                                    <li>Sequence: list, tuple, range</li>
+                                    <li>Text: str</li>
+                                    <li>Mapping: dict</li>
+                                    <li>Set: set, frozenset</li>
+                                    <li>Boolean: bool</li>
+                                    <li>Binary: bytes, bytearray, memoryview</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q4">
+                                <span>4. What is the difference between a list and a tuple?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q4">
+                                <p>Lists are mutable (can be changed) and defined with square brackets []. Tuples are immutable (cannot be changed) and defined with parentheses ().</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q5">
+                                <span>5. Explain Python's control flow statements.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q5">
+                                <ul>
+                                    <li>Conditional: if, elif, else</li>
+                                    <li>Loops: for, while</li>
+                                    <li>Control: break, continue, pass</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q6">
+                                <span>6. How do you set up a Python environment and manage packages?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q6">
+                                <p>Use virtual environments (venv, conda) to isolate project dependencies. For package management, use pip or conda. Example: <code>python -m venv myenv</code> to create, then <code>pip install package_name</code>.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q7">
+                                <span>7. How do you read and write files in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q7">
+                                <p>Use the <code>open()</code> function with context managers. Example:<br>
+                                <pre><code>with open('file.txt', 'r') as f:
+    content = f.read()
+with open('output.txt', 'w') as f:
+    f.write("Hello World")</code></pre></p>
+                            </div>
+                        </div>
+                        
+                        <!-- Intermediate Python Concepts -->
+                        <h3 class="section-title" id="intermediate-python">Intermediate Python Concepts</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q8">
+                                <span>8. What are list comprehensions? Provide an example.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q8">
+                                <p>A concise way to create lists. Example: <code>[x**2 for x in range(10)]</code> creates a list of squares from 0 to 9.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q9">
+                                <span>9. Explain functions in Python. How do you define and call them?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q9">
+                                <p>Functions are defined using <code>def</code> keyword. Example:<br>
+                                <pre><code>def greet(name):
+    return f"Hello, {name}!"
+print(greet("Alice"))  # Output: Hello, Alice!</code></pre></p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q10">
+                                <span>10. What are lambda functions? When would you use them?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q10">
+                                <p>Anonymous functions defined with <code>lambda</code> keyword. Used for short, simple operations. Example: <code>square = lambda x: x**2</code></p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q11">
+                                <span>11. Explain exception handling in Python.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q11">
+                                <p>Using try-except blocks to handle errors gracefully.<br>
+                                <pre><code>try:
+    result = 10/0
+except ZeroDivisionError:
+    print("Cannot divide by zero!")</code></pre></p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q12">
+                                <span>12. What are modules and packages in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q12">
+                                <p>Modules are single Python files (.py). Packages are collections of modules in a directory.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q13">
+                                <span>13. Explain the basic concepts of OOP in Python.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q13">
+                                <ul>
+                                    <li>Classes: Blueprints for creating objects</li>
+                                    <li>Objects: Instances of classes</li>
+                                    <li>Inheritance: Creating new classes from existing ones</li>
+                                    <li>Encapsulation: Bundling data and methods</li>
+                                    <li>Polymorphism: Using a single interface for different data types</li>
+                                </ul>
+                                <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        pass
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name} says Woof!"</code></pre>
+                            </div>
+                        </div>
+                        
+                        <!-- Python for Data Science -->
+                        <h3 class="section-title" id="python-data-science">Python for Data Science</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q14">
+                                <span>14. What is the Python data science ecosystem?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q14">
+                                <p>A collection of libraries and tools for data analysis, including:
+                                    <ul>
+                                        <li>NumPy: Numerical computing</li>
+                                        <li>Pandas: Data manipulation and analysis</li>
+                                        <li>Matplotlib/Seaborn: Data visualization</li>
+                                        <li>Scikit-learn: Machine learning</li>
+                                        <li>Jupyter: Interactive computing environment</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q15">
+                                <span>15. What is NumPy and why is it important?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q15">
+                                <p>NumPy is a fundamental package for scientific computing in Python. It provides:
+                                    <ul>
+                                        <li>Powerful N-dimensional array objects</li>
+                                        <li>Sophisticated functions</li>
+                                        <li>Tools for integrating C/C++ and Fortran code</li>
+                                        <li>Useful linear algebra, Fourier transform, and random number capabilities</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q16">
+                                <span>16. Explain the main features of Pandas.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q16">
+                                <ul>
+                                    <li>DataFrame and Series data structures</li>
+                                    <li>Data cleaning and preparation</li>
+                                    <li>Missing data handling</li>
+                                    <li>Time series functionality</li>
+                                    <li>Data alignment and relational data operations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q17">
+                                <span>17. How does Matplotlib differ from Seaborn?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q17">
+                                <p>Matplotlib is a basic plotting library with full control but complex syntax. Seaborn is built on Matplotlib, providing more attractive statistical graphics with simpler syntax.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q18">
+                                <span>18. What is the role of Scikit-learn in the data science ecosystem?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q18">
+                                <p>Scikit-learn provides simple and efficient tools for data mining and data analysis, including classification, regression, clustering, dimensionality reduction, and model evaluation.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Python IDEs -->
+                        <h3 class="section-title" id="python-ides">Python IDEs</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q19">
+                                <span>19. What are some popular IDEs for Python development?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q19">
+                                <ul>
+                                    <li>PyCharm: Full-featured IDE for professional development</li>
+                                    <li>Jupyter Notebook: Web-based interactive computing</li>
+                                    <li>VS Code: Lightweight but powerful editor with Python extensions</li>
+                                    <li>Spyder: Scientific computing environment</li>
+                                    <li>Google Colab: Cloud-based Jupyter environment</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q20">
+                                <span>20. What are the advantages of using Jupyter Notebook for data science?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q20">
+                                <ul>
+                                    <li>Interactive code execution</li>
+                                    <li>Combining code, text, and visualizations</li>
+                                    <li>Easy sharing and collaboration</li>
+                                    <li>Support for multiple languages</li>
+                                    <li>Integration with data science libraries</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Python Concepts -->
+                        <h3 class="section-title" id="advanced-python">Advanced Python Concepts</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q21">
+                                <span>21. What are decorators in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q21">
+                                <p>Functions that modify the behavior of other functions. Example:<br>
+                                <pre><code>def decorator(func):
+    def wrapper():
+        print("Before function call")
+        func()
+        print("After function call")
+    return wrapper
+
+@decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()</code></pre></p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q22">
+                                <span>22. Explain generators and their use cases.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q22">
+                                <p>Functions that return an iterator object. They use <code>yield</code> instead of <code>return</code>. Useful for memory-efficient handling of large datasets.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q23">
+                                <span>23. What is the Global Interpreter Lock (GIL) in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q23">
+                                <p>A mutex that protects access to Python objects, preventing multiple threads from executing Python bytecodes simultaneously. This limits parallelism in CPU-bound programs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q24">
+                                <span>24. How does Python manage memory?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q24">
+                                <p>Python uses reference counting and a garbage collector for automatic memory management. Objects are created in heap memory and deallocated when their reference count reaches zero.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UNIT-II: Linear Regression -->
+                <div class="unit-card mt-4" id="unit-ii">
+                    <div class="unit-header unit-ii-header">
+                        <h2 class="mb-0">UNIT-II: Linear Regression (9 hours)</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Master the fundamentals of linear regression, including mathematical foundations, model evaluation, and implementation.</p>
+                        
+                        <!-- Basic Linear Regression Concepts -->
+                        <h3 class="section-title" id="basic-linear">Basic Linear Regression Concepts</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q25">
+                                <span>25. What is linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q25">
+                                <p>A statistical method that models the relationship between a dependent variable and one or more independent variables by fitting a linear equation to observed data.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q26">
+                                <span>26. What are the assumptions of linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q26">
+                                <ul>
+                                    <li>Linearity: Relationship between X and Y is linear</li>
+                                    <li>Independence: Observations are independent</li>
+                                    <li>Homoscedasticity: Constant variance of errors</li>
+                                    <li>Normality: Errors are normally distributed</li>
+                                    <li>No multicollinearity (for multiple regression)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q27">
+                                <span>27. Explain the difference between simple and multiple linear regression.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q27">
+                                <p>Simple linear regression has one independent variable, while multiple linear regression has two or more independent variables.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q28">
+                                <span>28. What is the equation for a simple linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q28">
+                                <p>Y = β₀ + β₁X + ε, where Y is the dependent variable, X is the independent variable, β₀ is the intercept, β₁ is the slope, and ε is the error term.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q29">
+                                <span>29. What is the equation for a multiple linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q29">
+                                <p>Y = β₀ + β₁X₁ + β₂X₂ + ... + βₚXₚ + ε, where Y is the dependent variable, X₁ to Xₚ are independent variables, β₀ is the intercept, β₁ to βₚ are coefficients, and ε is the error term.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q30">
+                                <span>30. How do you interpret the coefficients in a multiple linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q30">
+                                <p>Each coefficient represents the change in the dependent variable for a one-unit increase in the corresponding independent variable, holding all other variables constant.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Mathematical Foundations -->
+                        <h3 class="section-title" id="math-foundations">Mathematical Foundations</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q31">
+                                <span>31. How are the coefficients (β₀ and β₁) calculated in simple linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q31">
+                                <p>Using the least squares method:
+                                    <ul>
+                                        <li>β₁ = Σ[(Xᵢ - X̄)(Yᵢ - Ȳ)] / Σ(Xᵢ - X̄)²</li>
+                                        <li>β₀ = Ȳ - β₁X̄</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q32">
+                                <span>32. What is the cost function in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q32">
+                                <p>The sum of squared errors (SSE): J(β₀, β₁) = Σ(Yᵢ - Ŷᵢ)², where Ŷᵢ is the predicted value.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q33">
+                                <span>33. Explain gradient descent in the context of linear regression.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q33">
+                                <p>An optimization algorithm to minimize the cost function by iteratively adjusting parameters in the direction of steepest descent.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q34">
+                                <span>34. What is R-squared and how is it interpreted?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q34">
+                                <p>R² = 1 - (SSR/SST), where SSR is sum of squared residuals and SST is total sum of squares. It represents the proportion of variance in the dependent variable explained by the model.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q35">
+                                <span>35. How do you test the significance of the coefficients in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q35">
+                                <p>Using t-tests. The null hypothesis is that the coefficient is zero. A small p-value (typically < 0.05) indicates that the coefficient is significant.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q36">
+                                <span>36. How do you test the overall significance of a linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q36">
+                                <p>Using the F-test. The null hypothesis is that all coefficients (except the intercept) are zero. A small p-value indicates that the model is significant.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Model Evaluation -->
+                        <h3 class="section-title" id="model-evaluation">Model Evaluation</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q37">
+                                <span>37. What are common metrics to evaluate linear regression models?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q37">
+                                <ul>
+                                    <li>Mean Squared Error (MSE)</li>
+                                    <li>Root Mean Squared Error (RMSE)</li>
+                                    <li>Mean Absolute Error (MAE)</li>
+                                    <li>R-squared (R²)</li>
+                                    <li>Adjusted R-squared</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q38">
+                                <span>38. How do you interpret the coefficients in a linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q38">
+                                <p>For a one-unit increase in the independent variable, the dependent variable changes by the coefficient value, holding other variables constant.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q39">
+                                <span>39. What is residual analysis and why is it important?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q39">
+                                <p>Examining the differences between observed and predicted values. It helps validate model assumptions and identify patterns not captured by the model.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q40">
+                                <span>40. What is the difference between a confidence interval and a prediction interval in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q40">
+                                <p>A confidence interval gives a range for the mean response, while a prediction interval gives a range for an individual response. Prediction intervals are wider.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q41">
+                                <span>41. How do you check linear regression assumptions in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q41">
+                                <p>Using libraries like statsmodels and matplotlib:
+                                    <ul>
+                                        <li>Linearity: scatter plots of residuals vs. fitted values</li>
+                                        <li>Normality: Q-Q plot or Shapiro-Wilk test</li>
+                                        <li>Homoscedasticity: scatter plot of residuals vs. fitted values or Breusch-Pagan test</li>
+                                        <li>Independence: Durbin-Watson test</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Regularization -->
+                        <h3 class="section-title" id="regularization">Regularization</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q42">
+                                <span>42. What is regularization and why is it used in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q42">
+                                <p>Techniques to prevent overfitting by adding a penalty term to the cost function. It discourages complex models with large coefficients.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q43">
+                                <span>43. Explain Ridge Regression (L2 regularization).</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q43">
+                                <p>Adds penalty equal to the sum of squared coefficients: Cost = SSE + λΣβⱼ². It shrinks coefficients but doesn't eliminate them.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q44">
+                                <span>44. Explain Lasso Regression (L1 regularization).</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q44">
+                                <p>Adds penalty equal to the sum of absolute coefficients: Cost = SSE + λΣ|βⱼ|. It can shrink some coefficients to exactly zero, performing feature selection.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q45">
+                                <span>45. What is Elastic Net regularization?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q45">
+                                <p>A combination of L1 and L2 regularization: Cost = SSE + λ₁Σ|βⱼ| + λ₂Σβⱼ². It balances the properties of Ridge and Lasso. Alternatively, it can be written as: Cost = SSE + λ[(1-α)Σβⱼ² + αΣ|βⱼ|], where α is the mixing parameter (0 for Ridge, 1 for Lasso).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q46">
+                                <span>46. How do you choose the regularization parameter in Ridge or Lasso regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q46">
+                                <p>Using cross-validation (e.g., GridSearchCV in scikit-learn) to find the value that minimizes the cross-validated error.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q47">
+                                <span>47. How does Lasso regression perform feature selection?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q47">
+                                <p>Lasso can shrink coefficients of less important features to exactly zero, effectively removing them from the model.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Linear Regression Topics -->
+                        <h3 class="section-title" id="advanced-linear">Advanced Topics</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q48">
+                                <span>48. How do you handle categorical variables in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q48">
+                                <p>Using techniques like one-hot encoding or dummy variables to convert categorical data into numerical format.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q49">
+                                <span>49. What is multicollinearity and how does it affect linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q49">
+                                <p>High correlation between independent variables. It makes coefficient estimates unstable and difficult to interpret. Can be detected using VIF (Variance Inflation Factor).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q50">
+                                <span>50. Explain the difference between bias and variance in the context of linear regression.</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q50">
+                                <p>Bias is error from incorrect assumptions, variance is error from sensitivity to small fluctuations. Regularization helps balance the bias-variance tradeoff.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q51">
+                                <span>51. What are polynomial regression models?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q51">
+                                <p>Extensions of linear regression that model nonlinear relationships by adding polynomial terms (X², X³, etc.) as features.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q52">
+                                <span>52. What are interaction terms in multiple linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q52">
+                                <p>Interaction terms allow the effect of one independent variable on the dependent variable to depend on the value of another independent variable. Example: Y = β₀ + β₁X₁ + β₂X₂ + β₃X₁X₂ + ε.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q53">
+                                <span>53. How do you select the best linear regression model?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q53">
+                                <p>Using criteria like adjusted R-squared, AIC, BIC, or cross-validation. Also, stepwise selection (forward, backward) can be used.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Implementation in Python -->
+                        <h3 class="section-title" id="implementation">Implementation in Python</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q54">
+                                <span>54. How would you implement linear regression in Python using scikit-learn?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q54">
+                                <pre><code>from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q55">
+                                <span>55. How do you perform Ridge Regression in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q55">
+                                <pre><code>from sklearn.linear_model import Ridge
+ridge = Ridge(alpha=1.0)  # alpha is the regularization strength
+ridge.fit(X_train, y_train)</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q56">
+                                <span>56. How can you visualize a linear regression model in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q56">
+                                <pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+sns.regplot(x=X, y=y)
+plt.show()</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q57">
+                                <span>57. How do you check linear regression assumptions in Python?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q57">
+                                <pre><code>import statsmodels.api as sm
+import matplotlib.pyplot as plt
+
+# Fit model
+model = sm.OLS(y, X).fit()
+
+# Check assumptions
+# Normality: Q-Q plot
+sm.qqplot(model.resid, line='s')
+plt.show()
+
+# Homoscedasticity: residuals vs fitted values
+plt.scatter(model.fittedvalues, model.resid)
+plt.axhline(y=0, color='r', linestyle='-')
+plt.xlabel('Fitted values')
+plt.ylabel('Residuals')
+plt.show()</code></pre>
+                            </div>
+                        </div>
+                        
+                        <!-- Practical Considerations -->
+                        <h3 class="section-title" id="practical">Practical Considerations</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q58">
+                                <span>58. When would you choose linear regression over more complex models?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q58">
+                                <p>When you have a linear relationship, need interpretability, have limited data, or want a baseline model for comparison.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q59">
+                                <span>59. How do you handle missing data in linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q59">
+                                <p>Techniques include:
+                                    <ul>
+                                        <li>Removing rows with missing values</li>
+                                        <li>Imputing with mean/median/mode</li>
+                                        <li>Using predictive models to estimate missing values</li>
+                                        <li>Using algorithms that handle missing data natively</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#q60">
+                                <span>60. What are the limitations of linear regression?</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="q60">
+                                <ul>
+                                    <li>Assumes linear relationship</li>
+                                    <li>Sensitive to outliers</li>
+                                    <li>Can't model complex nonlinear patterns</li>
+                                    <li>Requires assumptions about error distribution</li>
+                                    <li>May not perform well with high-dimensional data</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Important Theory for Interviews -->
+                <div class="unit-card mt-4" id="theory">
+                    <div class="unit-header" style="background-color: var(--warning-color);">
+                        <h2 class="mb-0">Important Theory for Interviews</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Essential theoretical concepts that are frequently asked in technical interviews.</p>
+                        
+                        <!-- Linear Regression Theory -->
+                        <h3 class="section-title" id="linear-theory">Linear Regression Theory</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory1">
+                                <span>Ordinary Least Squares (OLS) Method</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory1">
+                                <p>OLS finds the best-fitting line by minimizing the sum of squared residuals. The mathematical solution involves solving the normal equation: (X'X)β = X'y, where X is the design matrix, y is the response vector, and β is the coefficient vector.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory2">
+                                <span>Gauss-Markov Theorem</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory2">
+                                <p>When the assumptions of linear regression (linearity, exogeneity, homoscedasticity, no autocorrelation, and no perfect multicollinearity) are met, OLS estimators are BLUE (Best Linear Unbiased Estimators) - they have minimum variance among all linear unbiased estimators.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory3">
+                                <span>Maximum Likelihood Estimation (MLE) for Linear Regression</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory3">
+                                <p>An alternative to OLS that assumes errors are normally distributed. It finds parameters that maximize the likelihood of observing the data. For linear regression with normal errors, MLE and OLS give the same estimates.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory4">
+                                <span>Heteroscedasticity</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory4">
+                                <p>When the variance of errors is not constant across observations. It violates OLS assumptions and can be detected using plots or statistical tests like Breusch-Pagan. Solutions include weighted least squares or robust standard errors.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory5">
+                                <span>Autocorrelation</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory5">
+                                <p>Correlation between error terms, often in time series data. It violates the independence assumption and can be detected using Durbin-Watson test. Solutions include adding lag variables or using time series models.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory6">
+                                <span>F-test for Overall Significance</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory6">
+                                <p>Tests whether at least one predictor has a non-zero coefficient. The null hypothesis is that all coefficients (except the intercept) are zero.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory7">
+                                <span>t-test for Individual Coefficients</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory7">
+                                <p>Tests whether a particular coefficient is significantly different from zero. A small p-value indicates the predictor is significant.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Python Theory -->
+                        <h3 class="section-title" id="python-theory">Python Theory</h3>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory8">
+                                <span>Python's GIL and Performance</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory8">
+                                <p>The Global Interpreter Lock prevents multiple threads from executing Python bytecodes simultaneously, limiting CPU-bound parallelism. For performance-critical applications, alternatives include multiprocessing, Cython, or using other languages.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory9">
+                                <span>NumPy Array Operations</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory9">
+                                <p>NumPy provides vectorized operations that are much faster than Python loops because they're implemented in C and avoid Python interpreter overhead. Broadcasting allows operations between arrays of different shapes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory10">
+                                <span>Pandas Indexing</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory10">
+                                <p>Pandas provides powerful indexing options:
+                                    <ul>
+                                        <li>.loc: label-based indexing</li>
+                                        <li>.iloc: integer position-based indexing</li>
+                                        <li>Boolean indexing for filtering</li>
+                                        <li>MultiIndex for hierarchical indexing</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory11">
+                                <span>Data Science Pipeline</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory11">
+                                <p>The typical workflow includes:
+                                    <ol>
+                                        <li>Data collection</li>
+                                        <li>Data cleaning/preprocessing</li>
+                                        <li>Exploratory data analysis</li>
+                                        <li>Feature engineering</li>
+                                        <li>Model selection/training</li>
+                                        <li>Model evaluation</li>
+                                        <li>Model deployment</li>
+                                        <li>Monitoring/maintenance</li>
+                                    </ol>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="question-card">
+                            <div class="question-header" data-bs-toggle="collapse" data-bs-target="#theory12">
+                                <span>Virtual Environments</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </div>
+                            <div class="question-content collapse" id="theory12">
+                                <p>Tools like venv or conda create isolated Python environments to prevent package conflicts between projects. This ensures reproducibility and avoids dependency issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About Section -->
+                <div class="card mt-4" id="about">
+                    <div class="card-body">
+                        <h2 class="card-title">About This Learning Guide</h2>
+                        <p>This comprehensive learning guide covers all the topics from your syllabus for UNIT-I (Introduction to Python) and UNIT-II (Linear Regression). It includes:</p>
+                        <ul>
+                            <li>60+ interview questions with detailed explanations</li>
+                            <li>Important theoretical concepts for interviews</li>
+                            <li>Practical implementation examples in Python</li>
+                            <li>Mathematical foundations of linear regression</li>
+                        </ul>
+                        <p>Use this guide to prepare for exams, technical interviews, or to strengthen your understanding of Python programming and linear regression concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Python & Linear Regression Learning Hub</h5>
+                    <p>A comprehensive study guide for exam preparation and interview readiness.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2023 Learning Hub. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle question answers
+        document.querySelectorAll('.question-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Toggle the content
+                content.classList.toggle('show');
+                
+                // Toggle the icon
+                if (content.classList.contains('show')) {
+                    icon.classList.remove('bi-chevron-down');
+                    icon.classList.add('bi-chevron-up');
+                } else {
+                    icon.classList.remove('bi-chevron-up');
+                    icon.classList.add('bi-chevron-down');
+                }
+                
+                // Update progress
+                updateProgress();
+            });
+        });
+        
+        // Update progress bar
+        function updateProgress() {
+            const totalQuestions = document.querySelectorAll('.question-content').length;
+            const visibleQuestions = document.querySelectorAll('.question-content.show').length;
+            const progress = Math.round((visibleQuestions / totalQuestions) * 100);
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '% Complete';
+        }
+        
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            document.querySelectorAll('.question-card').forEach(card => {
+                const question = card.querySelector('.question-header span').textContent.toLowerCase();
+                const answer = card.querySelector('.question-content').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('h3.section-title, .unit-card');
+            const navLinks = document.querySelectorAll('.sidebar .nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
